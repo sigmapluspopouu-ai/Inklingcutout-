@@ -6,6 +6,7 @@ let isPlaying = false;
 let currentFrame = 0;
 let layerNumber = 3;
 let zoom = 100;
+let playheadPosition = 50;
 let hiddenTracks = new Set();
 let lockedTracks = new Set();
 let playTimer;
@@ -24,6 +25,9 @@ function formatTime(frame) {
 }
 function updatePlayhead() {
   const time = formatTime(currentFrame);
+  $('#playhead').style.left = `${playheadPosition}%`;
+  playheadHandle.setAttribute('aria-valuenow', String(currentFrame));
+  playheadHandle.setAttribute('aria-valuetext', time);
   $('.playhead-time').textContent = time;
   $('#headerTime').textContent = time;
   $('.timeline-foot span:first-child').innerHTML = `<b class="small-playhead"></b> ${time}`;
@@ -124,6 +128,10 @@ $$('.add-option').forEach(option => option.addEventListener('click', () => {
 $$('.creation-tool').forEach(tool => tool.addEventListener('click', () => {
   const type = tool.dataset.type;
   if (type === 'Media') { openLayerSheet(); return; }
+  if (type === 'Mask' || type === 'Effects' || type === 'Motion' || type === 'Group') {
+    showToast(`${type} tool selected`);
+    return;
+  }
   addTrack(type);
 }));
 
@@ -139,18 +147,39 @@ function setZoom(value) {
   canvas.style.backgroundSize = `${46 * (zoom / 100)}px 40px`;
 }
 let scrubbing = false;
+const playheadHandle = $('#playheadHandle');
+playheadHandle.addEventListener('pointerdown', event => {
+  event.preventDefault();
+  event.stopPropagation();
+  scrubbing = true;
+  playheadHandle.setPointerCapture(event.pointerId);
+  scrubAt(event.clientX);
+});
+playheadHandle.addEventListener('pointermove', event => { if (scrubbing) scrubAt(event.clientX); });
+playheadHandle.addEventListener('pointerup', () => { scrubbing = false; });
+playheadHandle.addEventListener('pointercancel', () => { scrubbing = false; });
+playheadHandle.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    currentFrame = Math.max(0, Math.min(539, currentFrame + (event.key === 'ArrowRight' ? 1 : -1)));
+    updatePlayhead();
+  }
+});
 $('#tracksScroll').addEventListener('pointerdown', event => {
-  if (event.target.closest('.clip')) return;
+  if (event.target.closest('.clip, #playheadHandle')) return;
   scrubbing = true;
   $('#tracksScroll').setPointerCapture(event.pointerId);
   scrubAt(event.clientX);
 });
 $('#tracksScroll').addEventListener('pointermove', event => { if (scrubbing) scrubAt(event.clientX); });
 $('#tracksScroll').addEventListener('pointerup', () => { scrubbing = false; });
+$('#tracksScroll').addEventListener('pointercancel', () => { scrubbing = false; });
 function scrubAt(clientX) {
   const bounds = $('#tracksScroll').getBoundingClientRect();
   const x = clientX - bounds.left + $('#tracksScroll').scrollLeft;
-  currentFrame = Math.round(Math.max(0, Math.min(1, x / $('#tracksCanvas').scrollWidth)) * 539);
+  const ratio = Math.max(0, Math.min(1, x / $('#tracksCanvas').scrollWidth));
+  currentFrame = Math.round(ratio * 539);
+  playheadPosition = ratio * 100;
   updatePlayhead();
 }
 updatePlayhead();

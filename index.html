@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#f6f5f4" />
   <title>Motion Studio — Editor Prototype</title>
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -41,6 +41,7 @@
     <symbol id="i-triangle" viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3Z"/><circle cx="12" cy="14" r="2"/></symbol>
     <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4v16M10 4v16M16 4v16M22 4v16M2 6h20M2 12h20M2 18h20"/></symbol>
     <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2A1.7 1.7 0 0 0 5.4 6.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a1.7 1.7 0 0 1 3.4 0v.2A1.7 1.7 0 0 0 17 4.4l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 1.9Z"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 20 4.5-1 10.8-10.8a2.1 2.1 0 0 0-3-3L5.5 16 4 20Z"/><path d="m14.8 6.2 3 3M4 20h6"/></symbol>
   </svg>
 
   <main class="app-shell">
@@ -103,7 +104,7 @@
             <div class="track-row" data-track="Title"><div class="clip text-clip selected-clip" style="left:9%;width:46%"><span class="clip-grip"></span><span class="clip-icon">T</span><span class="clip-title">Main title</span><span class="clip-key">◆</span><span class="clip-grip end"></span></div></div>
             <div class="track-row" data-track="Video 01"><div class="clip video-clip" style="left:0;width:76%"><span class="clip-grip"></span><span class="clip-thumb thumb-a"></span><span class="clip-thumb thumb-b"></span><span class="clip-thumb thumb-c"></span><span class="clip-title">Vertical shot — 00:12</span><span class="clip-grip end"></span></div></div>
             <div class="track-row" data-track="Music"><div class="clip audio-clip" style="left:4%;width:69%"><span class="clip-grip"></span><div class="waveform" aria-hidden="true"></div><span class="clip-title">ambient_loop.wav</span><span class="clip-grip end"></span></div></div>
-            <div class="playhead" id="playhead"><span class="playhead-time">00:00:00</span><div class="playhead-cap"></div><div class="playhead-line"></div></div>
+            <div class="playhead" id="playhead"><button class="playhead-hit" id="playheadHandle" type="button" role="slider" aria-label="Playhead position" aria-valuemin="0" aria-valuemax="539" aria-valuenow="0" aria-valuetext="00:00:00" title="Drag to scrub; use arrow keys for frame steps"><span class="playhead-time">00:00:00</span><span class="playhead-cap"></span></button><div class="playhead-line"></div></div>
           </div>
         </div>
       </div>
@@ -118,6 +119,11 @@
       <button class="creation-tool" data-type="Adjustment"><svg><use href="#i-adjust"/></svg><span>Adjustment</span></button>
       <button class="creation-tool" data-type="Null"><svg><use href="#i-null"/></svg><span>Null</span></button>
       <button class="creation-tool" data-type="Shape"><svg><use href="#i-triangle"/></svg><span>Shape</span></button>
+      <button class="creation-tool" data-type="Vector Draw"><svg><use href="#i-pen"/></svg><span>Vector Draw</span></button>
+      <button class="creation-tool" data-type="Mask"><svg><use href="#i-mask"/></svg><span>Mask</span></button>
+      <button class="creation-tool" data-type="Effects"><svg><use href="#i-fx"/></svg><span>Effects</span></button>
+      <button class="creation-tool" data-type="Motion"><svg><use href="#i-key"/></svg><span>Motion</span></button>
+      <button class="creation-tool" data-type="Group"><svg><use href="#i-layers"/></svg><span>Group</span></button>
     </nav>
     <div class="bottom-safe"><div></div></div>
   </main>
@@ -134,6 +140,6 @@
       </div>
     </div>
   </div>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
