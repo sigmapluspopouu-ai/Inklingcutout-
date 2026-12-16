@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f5f4" />
+  <title>Motion Studio — Editor Prototype</title>
+  <link rel="stylesheet" href="styles.css?v=5" />
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-2"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5m5 5H10a6 6 0 0 0 0 12h2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zm6 0h3v14h-3z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2l2-6 4 12 4-12 3 9 2-3h1"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 6V4h16v2M12 4v16m-4 0h8"/></symbol>
+    <symbol id="i-shape" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-mask" viewBox="0 0 24 24"><path d="M12 3 21 8v8l-9 5-9-5V8l9-5Z"/><path d="M8 10h.01M16 10h.01M8 15c2 2 6 2 8 0"/></symbol>
+    <symbol id="i-fx" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Zm7 12 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a15 15 0 0 1-3 3.8M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7c1.5 0 2.8-.4 4-1"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Zm7 12 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4.8A2.8 2.8 0 0 1 8.8 2h6.4A2.8 2.8 0 0 1 18 4.8V22l-6-4-6 4V4.8Z"/></symbol>
+    <symbol id="i-skip-back" viewBox="0 0 24 24"><path d="M5 5v14m14-14-9 7 9 7z"/></symbol>
+    <symbol id="i-skip-forward" viewBox="0 0 24 24"><path d="M19 5v14M5 5l9 7-9 7z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z"/><path d="m3 7 9 5 9-5m-9 5v10"/></symbol>
+    <symbol id="i-adjust" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v20M2 12h20"/></symbol>
+    <symbol id="i-null" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3"/><path d="M12 8v8m-4-4h8"/></symbol>
+    <symbol id="i-triangle" viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3Z"/><circle cx="12" cy="14" r="2"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4v16M10 4v16M16 4v16M22 4v16M2 6h20M2 12h20M2 18h20"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2A1.7 1.7 0 0 0 5.4 6.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a1.7 1.7 0 0 1 3.4 0v.2A1.7 1.7 0 0 0 17 4.4l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 1.9Z"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 20 4.5-1 10.8-10.8a2.1 2.1 0 0 0-3-3L5.5 16 4 20Z"/><path d="m14.8 6.2 3 3M4 20h6"/></symbol>
+  </svg>
+
+  <main class="app-shell">
+    <div class="status-bar"><span>9:41</span><div class="system-status"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi">◔</span><span class="battery"><b></b></span></div></div>
+
+    <header class="topbar">
+      <button class="icon-button" aria-label="Back"><svg><use href="#i-back"/></svg></button>
+      <div class="project-heading">
+        <div class="project-name">Untitled Project <span class="cloud-dot"></span></div>
+        <div class="project-meta"><span id="headerTime">00:00:00</span><span class="time-separator">/</span><span>00:00:18</span></div>
+      </div>
+      <button class="header-tool" id="spatialButton" aria-label="3D mode"><span class="three-d-mark">3D</span></button>
+      <button class="icon-button settings-button" aria-label="Settings" id="settingsButton"><svg><use href="#i-settings"/></svg></button>
+      <button class="export-button" id="exportButton"><span>Export</span></button>
+    </header>
+
+    <section class="stage-area" aria-label="Video preview">
+      <div class="preview-frame">
+        <div class="safe-guides"></div>
+        <div class="empty-preview" id="emptyPreview"><span class="preview-crosshair"></span><small>Composition preview</small></div>
+        <button class="canvas-fit" id="fitButton" aria-label="Fit preview">↗</button>
+        <span class="resolution-chip">1080 × 1920</span>
+      </div>
+      <div class="transport-row">
+        <div class="transport-group transport-left">
+          <button class="transport-tool" id="gridButton" aria-label="Toggle composition guides"><svg><use href="#i-grid"/></svg></button>
+          <button class="full-button" id="fullButton">Full</button>
+        </div>
+        <div class="transport-group transport-center">
+          <button class="transport-tool" id="stepBack" aria-label="Previous frame"><svg><use href="#i-skip-back"/></svg></button>
+          <button class="play-button" id="playButton" aria-label="Play"><svg><use href="#i-play"/></svg></button>
+          <button class="transport-tool" id="stepForward" aria-label="Next frame"><svg><use href="#i-skip-forward"/></svg></button>
+        </div>
+        <div class="transport-group transport-right">
+          <button class="transport-tool" id="layersButton" aria-label="Layers"><svg><use href="#i-layers"/></svg></button>
+          <button class="transport-tool" id="keyframeButton" aria-label="Add keyframe"><svg><use href="#i-key"/></svg></button>
+          <button class="transport-tool muted-tool" aria-label="Undo" id="undoButton"><svg><use href="#i-undo"/></svg></button>
+          <button class="transport-tool muted-tool" aria-label="Redo" id="redoButton"><svg><use href="#i-redo"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="timeline-section" aria-label="Timeline">
+      <div class="timeline-head">
+        <div class="timeline-title"><svg><use href="#i-layers"/></svg><strong>Timeline</strong><span class="layer-count" id="layerCount">3 layers</span></div>
+        <div class="timeline-actions"><button class="mini-action" id="zoomOut" aria-label="Zoom out">−</button><span class="zoom-value" id="zoomValue">100%</span><button class="mini-action" id="zoomIn" aria-label="Zoom in">+</button><i class="action-divider"></i><button class="add-layer" id="addLayer"><svg><use href="#i-plus"/></svg><span>Layer</span></button></div>
+      </div>
+      <div class="time-ruler-wrap">
+        <div class="track-label-spacer"></div>
+        <div class="ruler-scroll" id="rulerScroll"><div class="ruler-content"><span>00:00</span><span>00:02</span><span>00:04</span><span>00:06</span><span>00:08</span><span>00:10</span><span>00:12</span><span>00:14</span><span>00:16</span></div></div>
+      </div>
+      <div class="timeline-body" id="timelineBody">
+        <div class="track-labels" id="trackLabels">
+          <div class="track-label selected" data-track="Title"><button class="visibility-toggle" aria-label="Toggle visibility"><svg><use href="#i-eye"/></svg></button><span class="track-kind text-kind">T</span><span class="track-name">Title</span><button class="lock-toggle" aria-label="Lock layer"><svg><use href="#i-lock"/></svg></button></div>
+          <div class="track-label" data-track="Video 01"><button class="visibility-toggle" aria-label="Toggle visibility"><svg><use href="#i-eye"/></svg></button><span class="track-kind video-kind">▧</span><span class="track-name">Video 01</span><button class="lock-toggle" aria-label="Lock layer"><svg><use href="#i-lock"/></svg></button></div>
+          <div class="track-label" data-track="Music"><button class="visibility-toggle" aria-label="Toggle visibility"><svg><use href="#i-eye"/></svg></button><span class="track-kind audio-kind"><svg><use href="#i-wave"/></svg></span><span class="track-name">Music</span><button class="lock-toggle" aria-label="Lock layer"><svg><use href="#i-lock"/></svg></button></div>
+        </div>
+        <div class="tracks-scroll" id="tracksScroll">
+          <div class="tracks-canvas" id="tracksCanvas">
+            <div class="track-row" data-track="Title"><div class="clip text-clip selected-clip" style="left:9%;width:46%"><span class="clip-grip"></span><span class="clip-icon">T</span><span class="clip-title">Main title</span><span class="clip-key">◆</span><span class="clip-grip end"></span></div></div>
+            <div class="track-row" data-track="Video 01"><div class="clip video-clip" style="left:0;width:76%"><span class="clip-grip"></span><span class="clip-thumb thumb-a"></span><span class="clip-thumb thumb-b"></span><span class="clip-thumb thumb-c"></span><span class="clip-title">Vertical shot — 00:12</span><span class="clip-grip end"></span></div></div>
+            <div class="track-row" data-track="Music"><div class="clip audio-clip" style="left:4%;width:69%"><span class="clip-grip"></span><div class="waveform" aria-hidden="true"></div><span class="clip-title">ambient_loop.wav</span><span class="clip-grip end"></span></div></div>
+            <div class="playhead" id="playhead"><button class="playhead-hit" id="playheadHandle" type="button" role="slider" aria-label="Playhead position" aria-valuemin="0" aria-valuemax="539" aria-valuenow="0" aria-valuetext="00:00:00" title="Drag to scrub; use arrow keys for frame steps"><span class="playhead-time">00:00:00</span><span class="playhead-cap"></span></button><div class="playhead-line"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-foot"><span><b class="small-playhead"></b> 00:00:00</span><span>Project duration <strong>00:00:18</strong></span><span>30 fps</span></div>
+    </section>
+
+    <nav class="creation-bar" aria-label="Add layer">
+      <button class="creation-tool" data-type="Media"><svg><use href="#i-image"/></svg><span>Media</span></button>
+      <button class="creation-tool" data-type="3D"><svg><use href="#i-cube"/></svg><span>3D</span></button>
+      <button class="creation-tool" data-type="Text"><svg><use href="#i-type"/></svg><span>Text</span></button>
+      <button class="creation-tool" data-type="Solid"><span class="solid-glyph">▨</span><span>Solid</span></button>
+      <button class="creation-tool" data-type="Adjustment"><svg><use href="#i-adjust"/></svg><span>Adjustment</span></button>
+      <button class="creation-tool" data-type="Null"><svg><use href="#i-null"/></svg><span>Null</span></button>
+      <button class="creation-tool" data-type="Shape"><svg><use href="#i-triangle"/></svg><span>Shape</span></button>
+      <button class="creation-tool" data-type="Vector Draw"><svg><use href="#i-pen"/></svg><span>Vector Draw</span></button>
+      <button class="creation-tool" data-type="Mask"><svg><use href="#i-mask"/></svg><span>Mask</span></button>
+      <button class="creation-tool" data-type="Effects"><svg><use href="#i-fx"/></svg><span>Effects</span></button>
+      <button class="creation-tool" data-type="Motion"><svg><use href="#i-key"/></svg><span>Motion</span></button>
+      <button class="creation-tool" data-type="Group"><svg><use href="#i-layers"/></svg><span>Group</span></button>
+    </nav>
+    <div class="bottom-safe"><div></div></div>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="sheet-handle"></div><div class="modal-head"><div><h2 id="modalTitle">Add to project</h2><p>Choose a layer type to add</p></div><button class="icon-button close-modal" id="closeModal" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+      <div class="add-options">
+        <button class="add-option" data-type="Video"><span class="option-icon video-option">▧</span><span><b>Video or image</b><small>From your device</small></span><svg><use href="#i-chevron"/></svg></button>
+        <button class="add-option" data-type="Text"><span class="option-icon text-option">T</span><span><b>Text</b><small>Title or subtitle</small></span><svg><use href="#i-chevron"/></svg></button>
+        <button class="add-option" data-type="Vector shape"><span class="option-icon vector-option"><svg><use href="#i-shape"/></svg></span><span><b>Vector shape</b><small>Shape, path, or pen</small></span><svg><use href="#i-chevron"/></svg></button>
+        <button class="add-option" data-type="Audio"><span class="option-icon audio-option"><svg><use href="#i-wave"/></svg></span><span><b>Audio</b><small>Music or sound effect</small></span><svg><use href="#i-chevron"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <script src="app.js?v=5"></script>
+</body>
+</html>
